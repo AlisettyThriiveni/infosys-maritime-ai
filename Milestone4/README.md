@@ -87,14 +87,18 @@ git clone https://github.com/AlisettyThriiveni/infosys-maritime-ai.git
 
 cd infosys-maritime-ai
 ```
+### Step 2: Create the app folder from the notebook
 
-### Step 2: Navigate to Milestone 4
+```bash
+python Milestone4/extract_app.py
+```
+### Step 3: Navigate to Milestone 4
 
 ```bash
 cd Milestone4
 ```
 
-### Step 3: Configure Environment Variables
+### Step 4: Configure Environment Variables
 
 ```bash
 cp .env.example .env
@@ -104,7 +108,7 @@ Configure the required environment variables in your local `.env` file.
 
 **Important:** Never commit API keys, passwords, tokens, or other secrets to GitHub.
 
-### Step 4: Build and Run Using Docker Compose
+### Step 5: Build and Run Using Docker Compose
 
 ```bash
 docker compose up --build
@@ -116,13 +120,13 @@ To run in detached mode:
 docker compose up --build -d
 ```
 
-### Step 5: Verify Running Containers
+### Step 6: Verify Running Containers
 
 ```bash
 docker compose ps
 ```
 
-### Step 6: Access the Application
+### Step 7: Access the Application
 
 Open your browser and visit:
 
