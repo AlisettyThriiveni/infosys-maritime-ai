@@ -1,0 +1,11 @@
+.git
+.gitignore
+.env
+*.db
+*.ipynb
+*.pptx
+*.pdf
+*.csv
+screenshots/
+**/__pycache__/
+venv/

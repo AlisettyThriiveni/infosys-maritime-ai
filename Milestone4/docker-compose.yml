@@ -1,0 +1,38 @@
+# FreightQuote AI
+#   CPU / normal laptop : docker compose up -d --build
+#   NVIDIA GPU          : docker compose -f docker-compose.yml -f docker-compose.gpu.yml up -d --build
+#   Open                : http://localhost:8000
+name: freightquote-ai
+
+services:
+  freightquote:
+    build:
+      context: .
+      args:
+        TORCH_INDEX_URL: ${TORCH_INDEX_URL:-https://download.pytorch.org/whl/cu121}
+    image: freightquote-ai:latest
+    container_name: freightquote-ai
+    env_file:
+      - .env
+    environment:
+      APP_KIND: Freight
+      AI_MODE: ${AI_MODE:-AUTO}
+      APP_DATA_DIR: /data
+      HF_HOME: /hf-cache
+      KB_DRIVE_DIR: /kb
+    ports:
+      - "${APP_PORT:-8000}:8000"
+    volumes:
+      - app_data:/data          # database, chats, taught answers
+      - hf_cache:/hf-cache      # downloaded models (download only once)
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/api/health', timeout=8)"]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+      start_period: 120s
+
+volumes:
+  app_data:
+  hf_cache:
