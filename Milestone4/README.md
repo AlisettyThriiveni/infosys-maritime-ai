@@ -83,7 +83,7 @@ The application is containerized using Docker to provide a consistent deployment
 ### Step 1: Clone the Repository
 
 ```bash
-git clone https://github.com/sushma1105/infosys-maritime-ai.git
+git clone https://github.com/AlisettyThriiveni/infosys-maritime-ai.git
 
 cd infosys-maritime-ai
 ```
