@@ -161,12 +161,10 @@ All screenshots are stored in the `screenshots/` directory.
 
 ### 6.3 AI Copilot – Freight Assistance
 
-![AI Copilot](screenshots/AI_copilot.png.jpeg)
-
+![AI Copilot](screenshots/AI%20Copilot.jpeg)
 ### 6.4 Tuned Copilot Answer
 
-![Tuned Copilot Answer](screenshots/Tuned_ans.png.jpeg)
-
+![Tuned Copilot Answer](screenshots/Tuned%20answer.jpeg)
 ### 6.5 AI System Status
 
 ![AI Status](screenshots/AI_status.png.jpeg)
