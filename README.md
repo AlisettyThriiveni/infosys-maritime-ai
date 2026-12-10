@@ -421,7 +421,7 @@ Open a group to see its screenshots.
 
 **Customs - rules and documents.** HS-chapter rules identify required documents; the attachment UI supports submitting relevant documents against a hold.
 
-</details>
+</details
 
 <details>
 <summary><strong>Profiles and role-specific views</strong> (16 screenshots)</summary>
