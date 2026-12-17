@@ -1,144 +1,118 @@
 # 🚢 FreightQuote AI: Agentic AI for Maritime Freight Pricing and Route Optimization
 
 **Infosys Springboard Internship 7.0 · Batch 4 · Mentor: Mohamedsipli M**
+Agentic AI for Maritime Freight Pricing and Route Optimization
+FreightQuote AI is an AI-powered maritime logistics and freight management platform designed to simplify freight pricing, optimize shipping routes, monitor weather conditions, evaluate carriers, and support operational decision-making.
 
-FreightQuote AI is an ocean-freight platform. A customer asks for a price, a team of AI agents builds the quote, the system watches the fleet for risk, and people approve the important decisions. An AI Copilot answers freight questions using exact SQL, the agents, a knowledge base and taught answers. The whole project runs in Docker with one command.
+The platform combines Agentic AI, Machine Learning, Large Language Models (LLMs), Retrieval-Augmented Generation (RAG), and Digital Twin Simulation to provide intelligent insights and data-driven recommendations for maritime logistics.
 
----
+🎯 Project Objectives
+Automate maritime freight pricing and quotation generation.
+Identify optimized sea routes while considering geographical constraints.
+Analyze carrier performance and compare shipping options.
+Monitor weather conditions and identify potential shipping risks.
+Assist with customs documentation and compliance.
+Simulate different operational scenarios to evaluate their impact.
+Provide AI-powered insights through an intelligent Copilot.
+Improve operational efficiency through automated monitoring and decision support.
+✨ Key Features
+1. 🗺️ Intelligent Sea Route Optimization
+Identifies feasible maritime routes between ports.
+Uses geographical constraints to avoid land regions.
+Supports alternative route identification.
+Considers weather conditions and shipping restrictions.
+Evaluates route distance and estimated operational impact.
+2. 💰 AI-Powered Freight Pricing
+Generates freight quotations based on shipment parameters.
+Evaluates different pricing components.
+Considers fuel costs, carrier rates, exchange rates, and discounts.
+Provides cost analysis to support pricing decisions.
+3. 🚢 Carrier Intelligence
+Evaluates available shipping carriers.
+Supports carrier comparison and performance analysis.
+Helps identify suitable carriers for freight operations.
+4. 🌦️ Weather Intelligence
+Monitors weather conditions affecting maritime routes.
+Identifies weather-related shipping risks.
+Supports storm simulation and route reassessment.
+5. 📋 Customs & Documentation Management
+Analyzes customs requirements.
+Supports documentation checks.
+Identifies potential customs-related delays and operational risks.
+6. 🤖 Agentic AI System
+The platform uses specialized AI agents to support different operational activities.
 
-## 📑 Contents
+The agents work together to:
 
-1. [Problem and solution](#1-problem-and-solution)
-2. [Features](#2-features)
-3. [AI agents](#3-ai-agents)
-4. [AI Copilot](#4-ai-copilot)
-5. [Simulators](#5-simulators)
-6. [Architecture](#6-architecture)
-7. [Tech stack](#7-tech-stack)
-8. [Folder structure](#8-folder-structure)
-9. [How to run](#9-how-to-run)
-10. [Roles and demo logins](#10-roles-and-demo-logins)
-11. [Knowledge base and taught questions](#11-knowledge-base-and-taught-questions)
-12. [Screenshots](#12-screenshots)
-13. [requirements.txt](#13-requirementstxt)
-14. [What was built, milestone by milestone](#14-what-was-built-milestone-by-milestone)
-15. [Team and mentor](#15-team-and-mentor)
-16. [Problems faced](#16-problems-faced)
-17. [Future work](#17-future-work)
-18. [Licence](#18-licence)
+Analyze operational data.
+Identify potential risks.
+Generate recommendations.
+Create actionable tasks.
+Support automated decision-making workflows.
+7. 🧠 AI Copilot
+Allows users to interact with the platform using natural language.
+Answers questions using operational data.
+Provides business insights and analytical responses.
+Supports data-driven queries through SQL-based retrieval.
+Uses LLMs to generate contextual explanations.
+8. 📚 Retrieval-Augmented Generation (RAG)
+Retrieves relevant information from the knowledge base.
+Combines keyword-based and dense-vector retrieval.
+Uses Reciprocal Rank Fusion (RRF).
+Supports document-based question answering.
+Uses a reranking mechanism to improve retrieval relevance.
+9. 🔬 Digital Twin & Scenario Simulation
+Creates simulated operational scenarios.
+Evaluates the impact of changes in operational parameters.
+Supports scenario comparison.
+Uses Monte Carlo simulation for uncertainty analysis.
+Helps evaluate potential business outcomes before implementing decisions.
+10. 📊 Analytics & Reporting
+Displays operational KPIs and analytical visualizations.
+Generates PDF reports.
+Supports CSV exports.
+Provides insights into freight operations and performance.
+11. 🔐 Authentication & Role-Based Access Control
+User registration and login.
+Password hashing.
+JWT-based authentication.
+Account lockout mechanisms.
+Role-Based Access Control (RBAC).
+Permission-based access to platform functionality.
+12. 🌐 Multilingual Support
+Uses the NLLB-200 translation model.
+Supports multilingual communication.
+Includes language detection and translation functionality.
+🛠️ Technology Stack
+Category	Technologies
+Programming Language	Python
+Backend Framework	FastAPI
+Frontend	HTML, CSS, JavaScript
+Database	SQLite
+Machine Learning	Scikit-learn, NumPy, Pandas
+Deep Learning	PyTorch, Transformers
+Large Language Model	Qwen2.5
+Translation Model	NLLB-200
+RAG	BM25, Sentence Transformers, RRF
+AI Framework	LangGraph
+Data Visualization	Matplotlib, ECharts
+Simulation	Monte Carlo Simulation
+Authentication	JWT, PBKDF2
+Deployment	Docker, Docker Compose
+GPU Acceleration	CUDA, NVIDIA GPU
+🏗️ System Architecture
+The platform follows a modular architecture consisting of multiple layers.
 
----
+Frontend Layer: Provides the user interface and interactive dashboards.
+Backend Layer: FastAPI handles API requests, authentication, and application logic.
+Data Layer: SQLite stores operational information, shipment details, and application data.
+Intelligence Layer: Contains machine learning models, AI agents, and freight analysis modules.
+RAG Layer: Retrieves relevant information from the knowledge base.
+Simulation Layer: Digital Twin and Monte Carlo modules evaluate different scenarios.
+Infrastructure Layer: Docker and Docker Compose support containerized deployment.
+Application Workflow
+User Input → FastAPI Backend → Data Processing → AI Agents / ML Models → Analysis & Recommendations → Interactive Dashboard
 
-## 1. Problem and solution
-
-**Problem.** An importer or freight forwarder who needs a shipping quote waits for several people: someone checks the route, someone checks the weather, someone checks customs rules, someone calculates the margin. Quotes are slow, and mistakes (a wrong HS code, a storm on the route, a missing document) cause delays and cost.
-
-**Solution.** FreightQuote AI automates this chain.
-
-- **Quote agents** build the price step by step.
-- **Fleet watchers** keep checking routes, weather, customs and unusual quotes.
-- **The Copilot** answers questions with exact numbers from the database.
-- **People approve** quotes above a limit, so AI never decides alone.
-
-## 2. Features
-
-| Feature | What it does |
-|---|---|
-| Secure accounts | Sign up, login, forgot password (security question or email OTP), JWT sessions, bcrypt password hashes |
-| Five roles (RBAC) | Admin, Operations Manager, Freight Broker, Auditor, Customer; blocked actions return HTTP 403 |
-| Profile | See role, email, join date and last login; change username or password after checking the current password |
-| Spot Quotes | Runs the 7-agent quote pipeline and gives price, margin, ETA and status |
-| Approvals | Quotes above the limit wait for a person to approve or reject |
-| Route AI, Carriers, Weather Risk, Margin, Customs | One page for each agent |
-| Digital Twin and simulators | Test "what if" cases on a private copy of the data |
-| AI Copilot | SQL answers, agent answers, knowledge-base answers with sources, taught answers, "I do not know" |
-| Teach Copilot | Admin teaches new answers (single question or CSV import) |
-| Data Feed Center | Upload CSV, XLSX or JSON; columns are matched and bad rows are rejected |
-| Admin console | Runtime, GPU and models, users and access, audit log, Copilot insights, System check |
-| Languages | Question and answer translation with NLLB-200 |
-
-## 3. AI agents
-
-**Quote pipeline (7 agents):**
-
-| Agent | Job |
-|---|---|
-| Route | Picks a feasible sea route (Dijkstra-based routing) |
-| Weather | Checks wind and waves on the route |
-| Pricing | Predicts the base price with a Random Forest model, then adds fuel and port fees |
-| Customs | Checks HS codes, rules and required documents |
-| Margin | Calculates the margin by customer category; large quotes need approval |
-| Document | Creates Bill of Lading and Packing List PDFs |
-| Alert | Raises alerts or sends the quote for review |
-
-**Fleet watchers (5):** Route, Weather, Customs, Quote and Anomaly watchers run every 60 seconds. The Anomaly watcher uses Isolation Forest to find unusual quotes.
-
-## 4. AI Copilot
-
-The Copilot sends each question to the best layer:
-
-1. **Taught answers:** answers written by an admin.
-2. **Exact SQL:** read-only, parameterised queries. Every number comes from the database.
-3. **Agents:** explain what the agents found.
-4. **RAG:** searches the knowledge base (BM25 and FAISS) and shows numbered sources.
-5. **Language model:** writes the final answer when a GPU or enough CPU is available.
-
-It also repairs typos, handles follow-up questions, and says **"I do not know"** when there is not enough evidence.
-
-## 5. Simulators
-
-Every agent has a simulator tab. A simulator changes an input (for example, fuel price +20%) and runs about 1,500 random cases (Monte Carlo). It shows a low, middle and high result (P10, P50, P90), a tornado chart (which input matters most), a heat map (two inputs together) and a fan chart (over time). Simulators work on a private copy of the data, so live data never changes.
-
-## 6. Architecture
-
-```mermaid
-flowchart LR
-    U["User<br/>(5 roles)"]
-
-    subgraph DOCKER["Docker container (one command to start)"]
-        W["Web app<br/>FastAPI<br/>login and roles"]
-        Q["7 quote agents<br/>route, weather, pricing,<br/>customs, margin,<br/>document, alert"]
-        C["AI Copilot<br/>taught answers, SQL,<br/>agents, knowledge base,<br/>language model"]
-        S["Simulators<br/>what-if tests"]
-        A["Approvals<br/>people decide"]
-        F["5 fleet watchers<br/>check risk every minute"]
-        D[("Database<br/>SQLite")]
-        K["Knowledge base<br/>RAG: BM25 + FAISS"]
-        M["AI models<br/>Qwen2.5 + NLLB-200<br/>(FULL, LITE or OFF)"]
-    end
-
-    U --> W
-    W --> Q
-    W --> C
-    W --> S
-    W --> A
-    Q --> D
-    F --> D
-    S --> D
-    A --> D
-    C --> D
-    C --> K
-    C --> M
-```
-
-**How to read the diagram.** The user logs in to the web app. The web app sends the work to the quote agents, the Copilot, the simulators or the approvals page, depending on the page the user opens. The five fleet watchers run in the background. All of them save data in one SQLite database. The Copilot also searches the knowledge base and, when the computer has enough power, uses the AI models. Everything runs in one Docker container, and two Docker volumes keep the data: `app_data` (database, chats, taught answers) and `hf_cache` (downloaded models). `entrypoint.sh` reads the hardware and sets the AI mode: FULL (GPU), LITE (small model) or OFF (no models; the Copilot still answers from taught answers, SQL, agents and RAG).
-
-## 7. Tech stack
-
-| Layer | Technology | Why |
-|---|---|---|
-| Web and API | FastAPI, Uvicorn | Fast Python API server |
-| Database | SQLite | Simple file database, also stores RAG chunks |
-| Agents | LangGraph | Runs the agents in order, with re-plan loops |
-| ML | scikit-learn (Random Forest, Isolation Forest), pandas, numpy, scipy | Pricing, anomaly detection, simulators |
-| Routing | Dijkstra | Shortest feasible sea route |
-| RAG | BM25 and FAISS, sentence-transformers | Finds the best knowledge-base passages |
-| Language model | Qwen2.5 | Writes answers from the evidence |
-| Translation | NLLB-200 | Many languages |
-| Charts and reports | matplotlib, ECharts, Leaflet, reportlab | Graphs, maps, PDFs |
-| Security | PyJWT, bcrypt | Login tokens and password hashes |
-| Packaging | Docker, Docker Compose | One command to start everything |
-| Notebook | Google Colab | Build and run in the cloud with a GPU |
 
 ## 8. Folder structure
 
