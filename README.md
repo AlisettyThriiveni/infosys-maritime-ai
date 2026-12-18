@@ -186,7 +186,7 @@ FreightQuote AI supports containerized deployment using Docker.
 Clone the repository:
 
 ```bash
-git clone https://github.com/codewithharika/infosys-maritime-ai.git
+git clone https://github.com/Alisetty1/infosys-maritime-ai.git
 ```
 
 Navigate to the project directory:
