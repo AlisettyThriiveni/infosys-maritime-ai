@@ -182,55 +182,76 @@ FreightQuote AI supports containerized deployment using Docker.
 - **Environment Configuration:** Uses `.env.example` as a template for environment variables.
 
 ### Run Using Docker Compose
+# Run Using Docker Compose
 
-Step 1: Clone the Repository
+## Step 1: Clone the Repository
 
-git clone https://github.com/AlisettyThriiveni/infosys-maritime-ai.git
-
+```bash
+git clone https://github.com/AlisettyThriveni/infosys-maritime-ai.git
 cd infosys-maritime-ai
+```
 
-Step 2: Create the app folder from the notebook
+## Step 2: Create the app folder from the notebook
 
+```bash
 python Milestone4/extract_app.py
+```
 
-Step 3: Navigate to Milestone 4
+## Step 3: Navigate to Milestone 4
 
+```bash
 cd Milestone4
+```
 
-Step 4: Configure Environment Variables
+## Step 4: Configure Environment Variables
 
+```bash
 cp .env.example .env
+```
 
-Configure the required environment variables in your local .env file.
+Configure the required environment variables in your local `.env` file.
 
-Important: Never commit API keys, passwords, tokens, or other secrets to GitHub.
-Step 5: Build and Run Using Docker Compose
+> **Important:** Never commit API keys, passwords, tokens, or other secrets to GitHub.
 
+## Step 5: Build and Run Using Docker Compose
+
+```bash
 docker compose up --build
+```
 
 To run in detached mode:
 
+```bash
 docker compose up --build -d
+```
 
-Step 6: Verify Running Containers
+## Step 6: Verify Running Containers
 
+```bash
 docker compose ps
+```
 
-Step 7: Access the Application
+## Step 7: Access the Application
 
 Open your browser and visit:
 
+```text
 http://localhost:8000
-GPU Deployment (Optional)
+```
+
+## GPU Deployment (Optional)
 
 For compatible NVIDIA GPU environments:
 
+```bash
 docker compose -f docker-compose.yml -f docker-compose.gpu.yml up --build
+```
 
-Stop the Application
+## Stop the Application
 
+```bash
 docker compose down
-
+```
 
 
 **Note:** Configure the required environment variables before deployment. GPU deployment requires compatible NVIDIA hardware, drivers, and container runtime support.
