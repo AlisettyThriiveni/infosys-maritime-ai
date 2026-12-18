@@ -181,7 +181,7 @@ FreightQuote AI supports containerized deployment using Docker.
 - **Entrypoint:** Handles application startup.
 - **Environment Configuration:** Uses `.env.example` as a template for environment variables.
 
-### Run Using Docker Compose
+
 # Run Using Docker Compose
 
 ## Step 1: Clone the Repository
