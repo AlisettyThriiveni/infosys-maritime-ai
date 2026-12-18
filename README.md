@@ -233,8 +233,7 @@ docker compose down
 
 Watch the complete demonstration of **FreightQuote AI – Agentic AI for Maritime Freight Pricing and Route Optimization**.
 
-[▶ Watch Project Demo on YouTube](https://youtu.be/TlT_LFvSU5U)
-
+[▶ Watch Project Demo on Google Drive](https://drive.google.com/file/d/1b0-j7W4bt1I6rA1bXMn-6aqhrGZwo0CC/view?usp=sharing)
 The video demonstrates the application's interface, major functionalities, AI-powered modules, and overall workflow.
 
 The demonstration covers:
