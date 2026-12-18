@@ -183,47 +183,55 @@ FreightQuote AI supports containerized deployment using Docker.
 
 ### Run Using Docker Compose
 
-Clone the repository:
+Step 1: Clone the Repository
 
-```bash
-git clone https://github.com/Alisetty1/infosys-maritime-ai.git
-```
+git clone https://github.com/AlisettyThriiveni/infosys-maritime-ai.git
 
-Navigate to the project directory:
+cd infosys-maritime-ai
 
-```bash
-cd infosys-maritime-ai/Milestone4
-```
+Step 2: Create the app folder from the notebook
 
-Configure the environment:
+python Milestone4/extract_app.py
 
-```bash
+Step 3: Navigate to Milestone 4
+
+cd Milestone4
+
+Step 4: Configure Environment Variables
+
 cp .env.example .env
-```
 
-Build and start the application:
+Configure the required environment variables in your local .env file.
 
-```bash
-docker compose up -d --build
-```
+Important: Never commit API keys, passwords, tokens, or other secrets to GitHub.
+Step 5: Build and Run Using Docker Compose
 
-Check running containers:
+docker compose up --build
 
-```bash
+To run in detached mode:
+
+docker compose up --build -d
+
+Step 6: Verify Running Containers
+
 docker compose ps
-```
 
-View application logs:
+Step 7: Access the Application
 
-```bash
-docker compose logs -f
-```
+Open your browser and visit:
 
-To stop the application:
+http://localhost:8000
+GPU Deployment (Optional)
 
-```bash
+For compatible NVIDIA GPU environments:
+
+docker compose -f docker-compose.yml -f docker-compose.gpu.yml up --build
+
+Stop the Application
+
 docker compose down
-```
+
+
 
 **Note:** Configure the required environment variables before deployment. GPU deployment requires compatible NVIDIA hardware, drivers, and container runtime support.
 
